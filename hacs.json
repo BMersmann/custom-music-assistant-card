@@ -1,0 +1,6 @@
+{
+  "name": "Custom Music Assistant Card",
+  "filename": "custom-ma-card.js",
+  "render_cache": true,
+  " ingored_files": ["src/", "config/", "examples/"]
+}

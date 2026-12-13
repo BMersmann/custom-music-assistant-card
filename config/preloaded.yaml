@@ -1,0 +1,92 @@
+# Pre-loaded Content for Custom Music Assistant Card
+# Edit this file to define your playlists, podcasts, and audiobooks
+#
+# URI Format: music_assistant://<media_type>/<id>
+# - media_type: playlist, podcast, audiobook, album, artist, track
+# - id: The MusicAssistant internal ID of the item
+
+# Playlists
+playlists:
+  - name: "Morgen Routine"
+    uri: "music_assistant://playlist/morning_routine"
+    icon: "mdi:sun-variant"
+    description: "Energetische Musik für denStart in den Tag"
+
+  - name: "Abend Relax"
+    uri: "music_assistant://playlist/evening_relax"
+    icon: "mdi:moon-waning-crescent"
+    description: "Leise Musik zum Runterkommen"
+
+  - name: " Workout Power"
+    uri: "music_assistant://playlist/workout"
+    icon: "mdi:dumbbell"
+    description: "High-Energy Playlists für das Training"
+
+  - name: "Konzentration"
+    uri: "music_assistant://playlist/focus"
+    icon: "mdi:brain"
+    description: "Fokus-Musik zum Arbeiten"
+
+  - name: "Party Hits"
+    uri: "music_assistant://playlist/party"
+    icon: "mdi:party-popper"
+    description: "Die besten Party-Hits"
+
+# Podcasts
+podcasts:
+  - name: "Fest & Flauschig"
+    uri: "music_assistant://podcast/fest_flauschig"
+    icon: "mdi:microphone"
+    description: "Der beliebte deutsche Comedy-Podcast"
+
+  - name: "Gemischtes Hack"
+    uri: "music_assistant://podcast/gemischtes_hack"
+    icon: "mdi:microphone"
+    description: "Der Podcast mit dem gemischten Hack"
+
+  - name: "ZDF Kultur"
+    uri: "music_assistant://podcast/ndr_kultur"
+    icon: "mdi:book-open-pagevariant"
+    description: "Kultur-Nachrichten des NDR"
+
+  - name: "Lage der Dinge"
+    uri: "music_assistant://podcast/lage_der_dinge"
+    icon: "mdi:earth"
+    description: "Kritisch. Kontrovers. Klartext."
+
+  - name: "Hard Talk"
+    uri: "music_assistant://podcast/hard_talk"
+    icon: "mdi:microphone"
+    description: "Das aktuelle politische Gespräch"
+
+# Hörbücher (Audiobooks)
+audiobooks:
+  - name: "Der Herr der Ringe"
+    uri: "music_assistant://audiobook/lotr"
+    icon: "mdi:book"
+    description: "J.R.R. Tolkien - gelesen von Florian Halm"
+
+  - name: "Harry Potter und der Stein der Weisen"
+    uri: "music_assistant://audiobook/harry_potter_1"
+    icon: "mdi:book"
+    description: "J.K. Rowling - gelesen von Walter Niklaus"
+
+  - name: "Der Marschmallowsäuberer"
+    uri: "music_assistant://audiobook/marschmallow"
+    icon: "mdi:book"
+    description: "Michael Ende - gelesen von Ulrich Matthes"
+
+  - name: "Tatort: Berlin"
+    uri: "music_assistant://audiobook/tatort_berlin"
+    icon: "mdi:book"
+    description: "Krimihörbücher aus Berlin"
+
+  - name: "Sherlock Holmes"
+    uri: "music_assistant://audiobook/sherlock_holmes"
+    icon: "mdi:book"
+    description: "Arthur Conan Doyle - gelesen von Gideon Emery"
+
+# To add your own entries:
+# 1. Find the MA URI in the MusicAssistant app
+# 2. Add an entry with the correct URI format
+# 3. Restart HA or reload the dashboard

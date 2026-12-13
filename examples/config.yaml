@@ -1,0 +1,45 @@
+# Example YAML configuration for Custom Music Assistant Card
+# Use this in Home Assistant's Lovelace dashboard YAML editor
+
+# Basic usage:
+type: custom:music-assistant-card
+title: "🎵 Meine Musik"
+player_entity: media_player.respeaker_lite
+show_album_art: true
+show_progress: true
+show_volume: true
+
+# --- Custom content configuration ---
+# Override the default playlists, podcasts, and audiobooks:
+#
+# content:
+#   playlists:
+#     - name: "Meine Playlist 1"
+#       uri: "music_assistant://playlist/YOUR_PLAYLIST_ID"
+#       icon: "mdi:playlist-music"
+#       description: "Beschreibung"
+#   podcasts:
+#     - name: "Mein Podcast"
+#       uri: "music_assistant://podcast/YOUR_PODCAST_ID"
+#       icon: "mdi:microphone"
+#       description: "Beschreibung"
+#   audiobooks:
+#     - name: "Mein Hörbuch"
+#       uri: "music_assistant://audiobook/YOUR_AUDIOBOOK_ID"
+#       icon: "mdi:book"
+#       description: "Beschreibung"
+
+# --- Finding your MusicAssistant URIs ---
+# 1. Open Music Assistant app
+# 2. Navigate to the playlist/podcast/audiobook
+# 3. Copy the URI from the share button or URL
+# 4. Format: music_assistant://<type>/<id>
+#    Types: playlist, podcast, audiobook, album, artist, track
+
+# --- Configuration options ---
+# player_entity:       Target media player (default: media_player.respeaker_lite)
+# title:               Card title (default: "🎵 Music Assistant")
+# show_album_art:      Show album art (default: true)
+# show_progress:       Show progress bar (default: true)
+# show_volume:         Show volume control (default: true)
+# content:             Override default content lists
