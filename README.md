@@ -1,96 +1,100 @@
 # Custom Music Assistant Card for Home Assistant
 
-A custom Lovelace card for Music Assistant with:
-- **Player Controls**: Play/Pause, Next/Previous, Volume, Shuffle, Repeat
-- **Album Art Display**: Dynamic cover art from your Music library
-- **Content Browser**: Browse pre-loaded playlists, podcasts, and audiobooks (Hörbücher)
+> A custom Lovelace card for Music Assistant with player controls and content browser for playlists, podcasts, and audiobooks (Hörbücher).
+
+[![HA Version](https://img.shields.io/badge/HA-%3E%3D2024.6-blue.svg)](https://www.home-assistant.io/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+## 🎵 Features
+
+- **Player Controls**: Play/Pause, Next/Previous, Shuffle, Repeat
+- **Volume Control**: Slider with mute toggle
+- **Album Art**: Dynamic cover art with playing animation
+- **Progress Bar**: Live track position
+- **Content Browser**: Pre-loaded playlists, podcasts, and audiobooks (Hörbücher)
+- **Search**: Filter content by name
 - **Multi-Player Support**: Select any MusicAssistant player
-- **Now Playing Info**: Track title, artist, album, progress bar
+- **Theme Integration**: Adapts to your Home Assistant theme
 
-## Features
-
-### 🔀 Player Controls
-- Play, Pause, Next, Previous
-- Volume slider with mute toggle
-- Shuffle and Repeat modes
-
-### 📚 Content Browser
-Pre-loaded content categories:
-- **Playlists** – Your favorite curated playlists
-- **Podcasts** – Podcast subscriptions
-- **Hörbücher (Audiobooks)** – Audiobook collection
-
-Content can be pre-filled via YAML config or dynamically loaded from your MusicAssistant library.
-
-## Installation
-
-### Manual Installation
-1. Copy `dist/custom-ma-card.js` to `/config/www/community/custom-ma-card/` on your HA instance
-2. Add resource in Lovelace dashboard configuration
-3. Use the card in your dashboard YAML
+## 📦 Installation
 
 ### Via HACS (when published)
 1. Add custom repository in HACS
 2. Install "Custom Music Assistant Card"
 3. Restart HA or clear browser cache
 
-## Configuration
+### Manual Installation
+1. Copy `dist/custom-ma-card.js` to `/config/www/community/custom-ma-card/`
+2. Register as a resource in Lovelace dashboard configuration
+3. Add the card to your dashboard
+
+## ⚙️ Configuration
 
 ```yaml
 type: custom:music-assistant-card
 title: "🎵 Meine Musik"
 player_entity: media_player.respeaker_lite
-# or auto-detect active player:
-auto_detect_player: true
-
-# Content browser - pre-loaded or dynamic
-content:
-  mode: dynamic  # "dynamic" loads from MA library, "static" uses preloaded.yaml
-  # For static mode:
-  # mode: static
-  # config_path: /config/www/community/custom-ma-card/config/preloaded.yaml
-
-# Display options
 show_album_art: true
-show_now_playing: true
 show_progress: true
 show_volume: true
-
-# Layout
-layout: vertical  # "vertical" or "horizontal"
-theme: auto       # "auto", "dark", "light"
 ```
 
-## Pre-loaded Content
+### Configuration Options
 
-Edit `config/preloaded.yaml` to define your own playlists, podcasts, and audiobooks:
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `title` | string | "🎵 Music Assistant" | Card title |
+| `player_entity` | string | "media_player.respeaker_lite" | Target media player |
+| `show_album_art` | boolean | true | Show album art |
+| `show_progress` | boolean | true | Show progress bar |
+| `show_volume` | boolean | true | Show volume control |
+| `content` | object | - | Override default content lists |
+
+### Custom Content
 
 ```yaml
-playlists:
-  - name: "Morgen Routine"
-    uri: "music_assistant://playlist/abc123"
-    image: "/local/images/morning.jpg"
-  - name: "Arbeits-Fokus"
-    uri: "music_assistant://playlist/def456"
-
-podcasts:
-  - name: "NDR Kultur"
-    uri: "music_assistant://podcast/xyz789"
-    image: "/local/images/ndr.jpg"
-
-audiobooks:
-  - name: "Der Herr der Ringe"
-    uri: "music_assistant://audiobook/hoerbuch001"
-    image: "/local/images/lotr.jpg"
+content:
+  playlists:
+    - name: "My Playlist"
+      uri: "music_assistant://playlist/YOUR_ID"
+      icon: "mdi:playlist-music"
+      description: "Description"
+  podcasts:
+    - name: "My Podcast"
+      uri: "music_assistant://podcast/YOUR_ID"
+      icon: "mdi:microphone"
+      description: "Description"
+  audiobooks:
+    - name: "My Audiobook"
+      uri: "music_assistant://audiobook/YOUR_ID"
+      icon: "mdi:book"
+      description: "Description"
 ```
 
-## Development
+## 🎯 Finding MusicAssistant URIs
+
+1. Open Music Assistant app
+2. Navigate to the playlist/podcast/audiobook
+3. Copy the URI from share button or URL
+4. Format: `music_assistant://<type>/<id>`
+   - Types: `playlist`, `podcast`, `audiobook`, `album`, `artist`, `track`
+
+## 🛠️ Development
 
 ```bash
+# Clone the repository
+git clone https://github.com/B_Mersmann/custom-music-assistant-card.git
+
+# Build (when build system is set up)
 npm install
 npm run build
 ```
 
-## License
+## 📝 License
 
-MIT
+MIT License
+
+## 🙏 Credits
+
+- Built for [Music Assistant](https://music-assistant.io/)
+- Home Assistant Lovelace custom card
